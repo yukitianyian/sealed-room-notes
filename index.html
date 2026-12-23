@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>密室黄金时代 · 雪白馆笔记</title>
+<style>
+  :root{
+    --ink:#15171b;
+    --ink-soft:#4a4f57;
+    --paper:#f4f2ee;
+    --paper-2:#fbf9f3;
+    --accent:#8f1a2b;
+    --line:rgba(21,23,27,.14);
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --sans:"Inter","Helvetica Neue",-apple-system,"PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:76svh;display:flex;align-items:flex-end;overflow:hidden;background:#0c0e11}
+  .hero__img{
+    position:absolute;inset:0;
+    background-image:url("https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=snow-covered%20white%20mansion%20in%20a%20dark%20forest%20at%20dusk%2C%20tall%20white%20walls%2C%20foggy%20narrow%20path%2C%20cinematic%20lighting%2C%20cold%20muted%20tones%2C%20minimal%2C%20no%20text&image_size=landscape_16_9");
+    background-size:cover;background-position:center 55%;
+    filter:grayscale(.35) contrast(1.05);
+    transform:scale(1.04);animation:drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.08) translateY(-1.2%)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,13,.95) 0%,rgba(8,10,13,.55) 40%,rgba(8,10,13,.18) 70%,rgba(8,10,13,.35) 100%)}
+  .hero__in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(22px,5vw,64px) clamp(40px,7vh,72px)}
+  .eyebrow{font-size:12px;letter-spacing:.34em;color:rgba(255,255,255,.6);margin-bottom:20px}
+  .eyebrow span{color:#e3b7bc}
+  .hero h1{font-family:var(--serif);font-weight:700;color:#fbfaf7;font-size:clamp(40px,8vw,104px);line-height:1;letter-spacing:.04em}
+  .hero h1 em{display:block;font-style:normal;font-size:.3em;letter-spacing:.44em;color:rgba(255,255,255,.55);font-weight:400;margin-top:16px}
+  .hero__sub{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;margin-top:28px;color:rgba(255,255,255,.72);font-size:13px;letter-spacing:.16em}
+  .hero__sub i{font-style:normal;border:1px solid rgba(255,255,255,.28);padding:5px 11px;border-radius:999px;font-size:11px;letter-spacing:.2em;color:#f0d9dc}
+
+  /* ---------- NAV ---------- */
+  .toc{position:sticky;top:0;z-index:60;background:rgba(244,242,238,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .toc__in{max-width:1180px;margin:0 auto;padding:0 clamp(22px,5vw,64px);height:54px;display:flex;align-items:center;gap:clamp(14px,3vw,34px);overflow-x:auto}
+  .toc a{flex:none;font-size:12px;letter-spacing:.2em;color:var(--ink-soft);text-decoration:none;padding:7px 0;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+  .toc a:hover{color:var(--accent);border-color:var(--accent)}
+  .toc__brand{margin-left:auto;flex:none;font-family:var(--serif);font-size:13px;letter-spacing:.3em;color:#9a958d}
+
+  /* ---------- SECTION ---------- */
+  .sec{padding:clamp(48px,8vh,88px) 0 0;scroll-margin-top:64px}
+  .sec__head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+  .sec__head h2{font-family:var(--serif);font-size:clamp(22px,2.8vw,30px);letter-spacing:.1em;font-weight:700}
+  .sec__head span{margin-left:auto;font-size:11px;letter-spacing:.3em;color:var(--ink-soft)}
+
+  /* ---------- ROSTER ---------- */
+  .roster{list-style:none;margin-top:6px}
+  .char{display:grid;grid-template-columns:46px minmax(170px,.95fr) 2fr 88px;gap:clamp(12px,2vw,30px);align-items:baseline;padding:clamp(18px,2.6vw,28px) 0;border-bottom:1px solid var(--line);transition:padding-left .4s cubic-bezier(.16,.84,.28,1)}
+  .char:hover{padding-left:14px}
+  .idx{font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:#9a958d;padding-top:5px}
+  .who h3{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);letter-spacing:.06em;line-height:1.25;font-weight:700}
+  .who .romaji{margin-top:6px;font-size:10.5px;letter-spacing:.22em;color:#9a958d;text-transform:uppercase}
+  .who .pun{margin-top:8px;font-size:11.5px;line-height:1.6;color:var(--accent);border-left:2px solid rgba(143,26,43,.3);padding-left:9px}
+  .who .pun span{color:#9a958d}
+  .who .meta{margin-top:7px;font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft)}
+  .who .meta b{color:var(--accent);font-weight:600}
+  .desc{font-size:13.5px;line-height:1.9;color:#3c4048}
+  .freq{text-align:right}
+  .freq .bar{display:block;height:2px;background:var(--line);position:relative;margin-bottom:8px}
+  .freq .bar span{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+  .freq em{font-style:normal;font-size:10px;letter-spacing:.2em;color:#9a958d}
+
+  /* ---------- FIGURES ---------- */
+  .plates{display:grid;gap:clamp(22px,4vh,40px);margin-top:clamp(22px,4vh,34px)}
+  figure{margin:0}
+  .sheet{background:var(--paper-2);border:1px solid var(--line);padding:clamp(10px,1.2vw,20px)}
+  .sheet svg{display:block;width:100%;height:auto}
+  figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:11px;letter-spacing:.18em;color:var(--ink-soft)}
+  figcaption b{font-weight:500;color:var(--ink);letter-spacing:.12em}
+  svg text{font-family:var(--sans);fill:var(--ink-soft);font-size:15px;letter-spacing:.1em}
+  svg text.big{font-family:var(--serif);fill:var(--ink);font-size:20px;letter-spacing:.12em}
+  svg text.room{font-family:var(--serif);fill:var(--ink);font-size:19px;letter-spacing:.06em}
+  svg text.small{font-size:12.5px;fill:#8b9099;letter-spacing:.06em}
+  svg text.acc{fill:var(--accent)}
+  .ln{stroke:var(--ink);stroke-width:1.6;fill:none}
+  .ln2{stroke:var(--ink);stroke-width:2.2;fill:none}
+  .soft{stroke:rgba(21,23,27,.45);stroke-width:1.1;fill:none}
+  .fill{fill:#fffdf8}
+  .lead{stroke:rgba(21,23,27,.45);stroke-width:1;fill:none;stroke-dasharray:3 4}
+  .scale{margin:16px 0 0;font-size:12px;letter-spacing:.24em;color:var(--ink-soft)}
+
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,26px)}
+  .grid4 .cap{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:11px;letter-spacing:.16em;color:var(--ink-soft)}
+  .grid4 .cap b{font-weight:500;color:var(--ink)}
+
+  /* ---------- RECORDS + RAIL ---------- */
+  .rec-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;margin-top:clamp(20px,3.4vh,30px)}
+  dl.rec{display:grid;grid-template-columns:132px 1fr;gap:0 22px;align-content:start}
+  dl.rec div{display:contents}
+  dl.rec dt{font-size:11px;letter-spacing:.2em;color:var(--accent);padding:15px 0;border-bottom:1px dashed var(--line)}
+  dl.rec dd{margin:0;padding:13px 0;border-bottom:1px dashed var(--line);font-family:var(--serif);font-size:14.5px;line-height:1.85;color:#464b53}
+  dl.rec dd b{font-weight:700;color:var(--ink)}
+
+  .rail{display:grid;gap:14px;align-content:start}
+  .rail__title{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:var(--accent);display:flex;align-items:center;gap:10px}
+  .rail__title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .tip{border:1px solid var(--line);background:var(--paper-2);padding:15px 17px}
+  .tip .tag{display:block;font-size:9.5px;letter-spacing:.28em;color:#b0aaa2}
+  .tip h4{margin:6px 0 8px;font-family:var(--serif);font-size:14.5px;letter-spacing:.08em;font-weight:700}
+  .tip p{font-size:12.5px;line-height:1.85;color:#4d525b}
+  .tip p + p{margin-top:7px}
+  .tip b{color:var(--ink)}
+  .tip em{font-style:normal;color:var(--accent)}
+  .tip table{width:100%;border-collapse:collapse;margin-top:9px;font-size:11.5px}
+  .tip td{padding:4px 0;border-bottom:1px dotted var(--line);color:#4d525b}
+  .tip td:last-child{text-align:right;color:#8b9099}
+
+  footer{margin-top:clamp(56px,9vh,96px);border-top:1px solid var(--line);padding:26px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.16em;color:#9a958d}
+
+  /* ---------- CARDS · LAWS ---------- */
+  .cardnote{margin-top:18px;font-family:var(--serif);font-size:13px;line-height:1.9;color:var(--ink-soft)}
+  .cardnote b{color:var(--ink)}
+
+  .ltable{width:100%;border-collapse:collapse;margin-top:clamp(18px,3vh,26px);table-layout:fixed}
+  .ltable th{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--ink);font-weight:500}
+  .ltable td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px;line-height:1.78;color:#464b53}
+  .ltable th.card,.ltable td.card{width:58px;text-align:center;padding-right:8px}
+  .ltable td.card{vertical-align:middle}
+  .ltable td.card span{display:block;font-family:var(--serif);font-size:19px;line-height:1;color:var(--accent)}
+  .ltable td.card.nil span{color:#c3bdb5}
+  .ltable td.victim{width:16%;font-family:var(--serif);font-size:13px;color:var(--ink)}
+  .ltable td.victim span{display:block;margin-top:4px;font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;color:#9a958d}
+  .ltable td.bible{width:16%}
+  .ltable td.knox{width:17%}
+  .ltable td.when{width:13%;font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;color:var(--ink-soft)}
+  .ltable td.how{width:13%}
+  .ltable td.nil{color:#b0aaa2}
+  .ltable td b{color:var(--ink)}
+  .ltable tr.has td{background:rgba(143,26,43,.045)}
+  .ltable em{font-style:normal;font-size:9.5px;letter-spacing:.18em;color:#b0aaa2;display:block;margin-bottom:4px;font-family:var(--sans)}
+  .lawsum{margin-top:clamp(22px,3vh,30px);padding:18px 20px;background:var(--paper-2);border-left:2px solid var(--accent)}
+  .lawsum p{margin:0 0 12px;font-family:var(--serif);font-size:13px;line-height:1.95;color:#464b53}
+  .lawsum p:last-child{margin-bottom:0}
+  .lawsum b{color:var(--ink)}
+
+  /* ---------- TRICK ---------- */
+  .lede{margin-top:clamp(16px,2.4vh,24px);max-width:76ch;font-family:var(--serif);font-size:14px;line-height:1.95;color:#464b53}
+  .lede + .lede{margin-top:10px}
+  .lede b{color:var(--ink)}
+  .lede em{font-style:normal;color:var(--accent)}
+
+  .hints{list-style:none;margin-top:clamp(20px,3vh,28px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3.4vw,44px)}
+  .hints li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .hints .n{font-family:var(--serif);font-size:15px;color:var(--accent);letter-spacing:.06em;padding-top:1px}
+  .hints h4{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;font-weight:700}
+  .hints p{margin-top:5px;font-size:12.5px;line-height:1.8;color:#4d525b}
+  .hints b{color:var(--ink)}
+
+  .facts{list-style:none;margin-top:clamp(18px,3vh,26px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3.4vw,44px)}
+  .facts li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .facts h4{font-family:var(--serif);font-size:14.5px;letter-spacing:.04em;font-weight:700}
+  .facts p{margin-top:5px;font-size:12.5px;line-height:1.8;color:#4d525b}
+  .facts b{color:var(--ink)}
+
+  .steps{list-style:none;counter-reset:s;margin-top:clamp(18px,3vh,26px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2vw,18px) clamp(24px,3.4vw,44px)}
+  .steps li{counter-increment:s;position:relative;padding-left:32px;font-family:var(--serif);font-size:13px;line-height:1.9;color:#464b53}
+  .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:4px;font-family:var(--sans);font-size:10.5px;letter-spacing:.12em;color:var(--accent)}
+  .steps b{color:var(--ink)}
+
+  .qna{margin-top:clamp(24px,3.4vh,32px);padding-top:18px;border-top:1px solid var(--ink)}
+  .qna p{max-width:78ch;font-family:var(--serif);font-size:13.5px;line-height:1.95;color:#464b53}
+  .qna p + p{margin-top:10px}
+  .qna b{color:var(--ink)}
+  .qna i{font-style:normal;color:var(--accent)}
+  .qna .who2{font-family:var(--sans);font-size:10.5px;letter-spacing:.18em;color:#9a958d;margin-right:8px}
+
+  @media (min-width:1080px){
+    .rec-wrap{grid-template-columns:minmax(0,1fr) 336px;gap:clamp(28px,4vw,56px);align-items:start}
+  }
+  @media (max-width:860px){
+    .char{grid-template-columns:30px 1fr;grid-template-areas:"idx who" "idx desc" "idx freq";row-gap:10px;align-items:start}
+    .idx{grid-area:idx;padding-top:3px}
+    .who{grid-area:who}
+    .desc{grid-area:desc}
+    .freq{grid-area:freq;display:flex;align-items:center;gap:12px;text-align:left}
+    .freq .bar{width:110px;margin-bottom:0}
+  }
+  @media (max-width:900px){
+    .ltable,.ltable tbody,.ltable tr,.ltable td{display:block;width:auto}
+    .ltable thead{display:none}
+    .ltable tr{border-bottom:1px solid var(--line);padding:14px 0}
+    .ltable td{border:none;padding:2px 0}
+    .ltable td.card{text-align:left;letter-spacing:.16em}
+  }
+  @media (max-width:720px){
+    .grid4{grid-template-columns:1fr}
+    .hints,.facts,.steps{grid-template-columns:1fr}
+    dl.rec{grid-template-columns:1fr}
+    dl.rec dt{border-bottom:none;padding-bottom:0}
+    dl.rec dd{padding-top:3px}
+    figcaption{flex-direction:column;gap:5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero__img"></div>
+  <div class="hero__in">
+    <p class="eyebrow">密室黄金时代の杀人事件 <span>／</span> 鸭崎暖炉</p>
+    <h1>雪白馆<em>人 物 · 简 图 · TIPS</em></h1>
+    <div class="hero__sub">
+      <span>第一章 · 雪白馆</span>
+      <span>十二位来客 · 一座与世隔绝的馆</span>
+      <i>第一章为止</i>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc__in">
+    <a href="#cast">人物</a>
+    <a href="#map">简图</a>
+    <a href="#proof">物证</a>
+    <a href="#rec">记录</a>
+    <a href="#trick">密室①</a>
+    <a href="#room2">食堂②</a>
+    <a href="#past">过去</a>
+    <a href="#cards">牌 · 十诫</a>
+    <a href="#tips">TIPS</a>
+    <span class="toc__brand">雪白馆</span>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ 人物 ============ -->
+  <section id="cast" class="sec wrap">
+    <div class="sec__head">
+      <h2>来客名册</h2>
+      <span>本章人物 / 12 名 · 按出场频率</span>
+    </div>
+
+    <ul class="roster">
+      <li class="char">
+        <span class="idx">01</span>
+        <div class="who">
+          <h3>葛白香澄</h3>
+          <p class="romaji">Kuzushiro Kasumi</p>
+          <p class="pun">くずかす（kuzukasu）≈ 渣渣<span>／ キムタク式缩略</span></p>
+          <p class="meta">17 · 高二 · <b>叙述者</b></p>
+        </div>
+        <p class="desc">本作第一人称“我”。雪城白夜的铁粉，暑假被青梅竹马夜月拖来雪白馆；中学时与蜜村是文艺部仅有的两名部员。住西楼 205。</p>
+        <div class="freq"><span class="bar"><span style="width:100%"></span></span><em>主角</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">02</span>
+        <div class="who">
+          <h3>朝比奈夜月</h3>
+          <p class="romaji">Asahina Yatsuki</p>
+          <p class="pun">UMA 迷 · 口口声声来找「雪人」</p>
+          <p class="meta">20 · 大二 · 青梅竹马 · 住 204</p>
+        </div>
+        <p class="desc">葛白的邻家姐姐，UMA 爱好者，从有记忆起就在买《MU》。真正目的是密室现场；爱给人起谐音绰号，工作总在一个月内被炒。</p>
+        <div class="freq"><span class="bar"><span style="width:92%"></span></span><em>常驻</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">03</span>
+        <div class="who">
+          <h3>探冈英二</h3>
+          <p class="romaji">Tabigam</p>
+          <p class="pun">穿战前英国西装 · 活在古典密室谜题里的人</p>
+          <p class="meta">25 · 密室侦探</p>
+        </div>
+        <p class="desc">密室潮催生的新职业侦探，《这位密室侦探了不起》前十，年轻而名声在外。东大出身，擅长解“怎么干”而非“谁干的”；另有一段与有夫之妇外遇的报道。</p>
+        <div class="freq"><span class="bar"><span style="width:84%"></span></span><em>常驻</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">04</span>
+        <div class="who">
+          <h3>蜜村漆璃</h3>
+          <p class="romaji">Mitsumura Shitsuri</p>
+          <p class="pun">みつむらしつり ≈ 密室（mitsushitsu）</p>
+          <p class="meta">17 · 高二 · <b>旧识</b></p>
+        </div>
+        <p class="desc">长得很美。葛白的中学同学、文艺部唯一部员，全国模考第一。三年前（<b>14 岁、初二</b>）涉嫌杀害父亲被捕，现场是无缝密室，一审无罪、二审三审维持。当场宣称“我已经解开了这个密室”。</p>
+        <div class="freq"><span class="bar"><span style="width:80%"></span></span><em>关键</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">05</span>
+        <div class="who">
+          <h3>迷路坂知佳</h3>
+          <p class="romaji">Meirozaka Chika</p>
+          <p class="pun">めいろざか ≈ 女仆（meido）<span>／ 兼含「迷路」</span></p>
+          <p class="meta">22 · 雪白馆女仆</p>
+        </div>
+        <p class="desc">毒舌而高效的女仆，自称“世界女仆打扫比赛决赛选手”。<b>东大中途退学</b>。诗叶井的学生，为帮忙而来到这间馆。</p>
+        <div class="freq"><span class="bar"><span style="width:72%"></span></span><em>常驻</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">06</span>
+        <div class="who">
+          <h3>诗叶井玲子</h3>
+          <p class="romaji">Shihai Reiko</p>
+          <p class="pun">しはい ≈ 支配人（shihainin・负责人）</p>
+          <p class="meta">29 · 雪白馆负责人</p>
+        </div>
+        <p class="desc">馆的经营者、创意意大利菜的主厨，被称“魔性的女人”。是女仆迷路坂高中时代的<b>恩师</b>；当老师时就极受欢迎，尤其讨年长的人喜欢，还与男学生交往过，却依旧是最受学生欢迎的好老师。高中毕业那年嫁给大她四十岁的有钱人，一年后丈夫去世，得到数十亿遗产，用这笔钱买下雪白馆。有个<b>双胞胎妹妹</b>在山梨务农。第三天在食堂被杀，尸旁留<b>红桃 10</b>。</p>
+        <div class="freq"><span class="bar"><span style="width:66%"></span></span><em>常驻</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">07</span>
+        <div class="who">
+          <h3>芬里尔·爱丽丝哈扎特</h3>
+          <p class="romaji">Fenrir Alicehazard</p>
+          <p class="pun">来追 UMA「飞鱼」· 验尸近两百次</p>
+          <p class="meta">17 · 英国人 · 银发少女</p>
+        </div>
+        <p class="desc">住在福冈的英国人。真实身份是「晓之塔」五大司教之一。对五年前三起带扑克牌的悬案“只是正好记得”，却连日期、地点、凶器都一清二楚。</p>
+        <div class="freq"><span class="bar"><span style="width:58%"></span></span><em>关键</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">08</span>
+        <div class="who">
+          <h3>长谷见梨梨亚</h3>
+          <p class="romaji">Hasegawa Riria</p>
+          <p class="pun">人前甜美 · 人后毒舌（管葛白叫“仆人”）</p>
+          <p class="meta">15 · 初三 · 国民演员 · 住西楼偏间 <b>001</b></p>
+        </div>
+        <p class="desc">晨间剧走红的国民女演员。住西楼的偏间 <b>001 号房</b>——不在 201–205 那一排。随身带机器搜查窃听器与隐藏摄像机。</p>
+        <div class="freq"><span class="bar"><span style="width:54%"></span></span><em>配角</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">09</span>
+        <div class="who">
+          <h3>石川博信</h3>
+          <p class="romaji">Ishikawa Hironobu</p>
+          <p class="pun">いしかわ ≈ 医師（ishi・医生）</p>
+          <p class="meta">32 · 医生</p>
+        </div>
+        <p class="desc">心脏外科医生，与社长因<b>几百万级的名表</b>结缘——一个医生哪来这种财力，颇令人在意。面对尸体的冷静近乎异常，被拉进侦探团负责验尸。</p>
+        <div class="freq"><span class="bar"><span style="width:48%"></span></span><em>配角</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">10</span>
+        <div class="who">
+          <h3>社晴树</h3>
+          <p class="romaji">Yashiro Haruki</p>
+          <p class="pun">爱炫名表 · 脾气暴躁</p>
+          <p class="meta">45 · 贸易公司社长</p>
+        </div>
+        <p class="desc">庆应出身、爱炫<b>几百万级名表</b>的社长。坚持穿森林逃离雪白馆，随后失踪。</p>
+        <div class="freq"><span class="bar"><span style="width:42%"></span></span><em>配角</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">11</span>
+        <div class="who">
+          <h3>神崎觉</h3>
+          <p class="romaji">Kanzaki Satoru</p>
+          <p class="pun">宣称“今晚这里会发生密室杀人”</p>
+          <p class="meta">31 ·「晓之塔」神父</p>
+        </div>
+        <p class="desc">最后一位到馆的客人，穿一身雪白的天主教司祭服，左胸绣着「晓之塔」的十字架——钉在上面的是一具无肉的骸骨。住东楼<b>三楼</b>。当夜被杀，成为第一起密室案件的死者，尸体边留下<b>红桃 A</b>。</p>
+        <div class="freq"><span class="bar"><span style="width:34%"></span></span><em>死者</em></div>
+      </li>
+
+      <li class="char">
+        <span class="idx">12</span>
+        <div class="who">
+          <h3>真似井敏郎</h3>
+          <p class="romaji">Manei Toshirō</p>
+          <p class="pun">まねい ≈ manager（经纪人）</p>
+          <p class="meta">28 · 梨梨亚的经纪人</p>
+        </div>
+        <p class="desc">重度偶像宅，被梨梨亚完全零信任，连房间都不许进。夹在艺人与工作之间苦笑的中年男人。据说以前<b>是占卜师</b>。</p>
+        <div class="freq"><span class="bar"><span style="width:26%"></span></span><em>配角</em></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 简图 ============ -->
+  <section id="map" class="sec wrap">
+    <div class="sec__head">
+      <h2>雪白馆 · 简图</h2>
+      <span>吊桥 → 白墙 → 三栋</span>
+    </div>
+
+    <div class="plates">
+
+      <!-- 图一 · 侧视 -->
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 1200 520" role="img" aria-label="侧视简图：吊桥、白墙、玄关与馆">
+            <defs>
+              <pattern id="hb" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(21,23,27,.16)" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <path d="M0,430 H200 L240,520 L0,520 Z" fill="url(#hb)"/>
+            <path d="M560,430 H1200 V520 H520 Z" fill="url(#hb)"/>
+            <path class="ln" d="M0,430 H200 L240,520 M520,520 L560,430 H1200"/>
+
+            <g class="soft">
+              <path d="M46,430 v-14 M46,416 l-13,0 l13,-30 l13,30"/>
+              <path d="M104,430 v-20 M104,410 l-16,0 l16,-38 l16,38"/>
+              <path d="M158,430 v-12 M158,418 l-10,0 l10,-24 l10,24"/>
+            </g>
+
+            <path class="ln2" d="M200,432 Q380,476 560,432" stroke-width="5"/>
+            <path class="ln" d="M200,404 Q380,448 560,404"/>
+            <g class="soft">
+              <line x1="200" y1="432" x2="200" y2="404"/>
+              <line x1="290" y1="452" x2="290" y2="424"/>
+              <line x1="380" y1="458" x2="380" y2="430"/>
+              <line x1="470" y1="452" x2="470" y2="424"/>
+              <line x1="560" y1="432" x2="560" y2="404"/>
+            </g>
+
+            <rect x="620" y="250" width="40" height="180" class="ln fill"/>
+            <line x1="618" y1="250" x2="662" y2="250" class="ln2"/>
+
+            <rect x="660" y="372" width="40" height="58" class="ln fill"/>
+
+            <rect x="700" y="250" width="200" height="180" class="ln fill"/>
+            <line x1="694" y1="250" x2="906" y2="250" class="ln2"/>
+
+            <rect x="900" y="228" width="130" height="202" class="ln fill"/>
+            <line x1="896" y1="228" x2="1034" y2="228" class="ln2"/>
+
+            <text class="big" x="380" y="378" text-anchor="middle">吊桥</text>
+            <text class="big" x="640" y="236" text-anchor="middle">白墙</text>
+            <text class="small" x="680" y="356" text-anchor="middle">玄关</text>
+            <text class="big" x="800" y="352" text-anchor="middle">东栋</text>
+            <text class="big" x="965" y="216" text-anchor="middle">食堂楼</text>
+
+            <polyline class="lead" points="800,250 800,196 770,196"/>
+            <text class="small" x="762" y="200" text-anchor="end">大厅 · 西楼 在东栋之后</text>
+
+            <text class="small" x="380" y="500" text-anchor="middle">深谷</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span><b>图一</b> 　侧视 · 吊桥 → 白墙 → 玄关</span>
+          <span>从南往北看，东栋遮住大厅与西楼</span>
+        </figcaption>
+      </figure>
+
+      <!-- 图二 · 平面 -->
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 900 800" role="img" aria-label="雪白馆平面简图">
+            <defs>
+              <pattern id="hv" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="16" stroke="rgba(21,23,27,.13)" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <rect x="0" y="620" width="900" height="180" fill="url(#hv)"/>
+
+            <rect x="150" y="90" width="610" height="530" class="ln2"/>
+            <rect x="158" y="98" width="594" height="514" class="soft"/>
+
+            <rect x="428" y="620" width="44" height="180" class="ln fill"/>
+            <g class="soft">
+              <line x1="428" y1="650" x2="472" y2="650"/>
+              <line x1="428" y1="684" x2="472" y2="684"/>
+              <line x1="428" y1="718" x2="472" y2="718"/>
+              <line x1="428" y1="752" x2="472" y2="752"/>
+            </g>
+
+            <rect x="170" y="290" width="170" height="310" class="ln fill"/>
+            <rect x="570" y="290" width="170" height="310" class="ln fill"/>
+            <rect x="340" y="340" width="230" height="220" class="ln fill"/>
+            <rect x="405" y="560" width="100" height="60" class="ln fill"/>
+            <rect x="340" y="130" width="230" height="210" class="ln fill"/>
+            <rect x="190" y="205" width="90" height="85" class="ln fill"/>
+
+            <line x1="450" y1="652" x2="450" y2="630" stroke="var(--accent)" stroke-width="1.4"/>
+            <path d="M450,620 l-6,13 l12,0 Z" fill="var(--accent)"/>
+            <text class="small acc" x="450" y="672" text-anchor="middle">入口</text>
+
+            <line x1="836" y1="150" x2="836" y2="106" class="ln"/>
+            <path d="M836,96 l-6,14 l12,0 Z" fill="var(--ink)"/>
+            <text class="small" x="836" y="172" text-anchor="middle">北</text>
+
+            <text class="big" x="255" y="450" text-anchor="middle">西楼</text>
+            <text class="big" x="655" y="450" text-anchor="middle">东楼</text>
+            <text class="big" x="455" y="450" text-anchor="middle">大厅</text>
+            <text class="small" x="455" y="596" text-anchor="middle">玄关</text>
+            <text class="big" x="455" y="240" text-anchor="middle">食堂楼</text>
+            <text class="small" x="235" y="252" text-anchor="middle">罐头房</text>
+            <text class="small" x="450" y="702" text-anchor="middle">吊桥</text>
+            <text class="small" x="140" y="106" text-anchor="end">白墙</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span><b>图二</b> 　平面 · 上北下南</span>
+          <span>三栋互不相通，往来必经大厅</span>
+        </figcaption>
+      </figure>
+
+      <!-- 图三 · 西楼 -->
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 880 440" role="img" aria-label="西楼三层与二楼平面">
+            <rect x="60" y="80" width="140" height="300" class="ln fill"/>
+            <rect x="60" y="180" width="140" height="100" fill="rgba(143,26,43,.07)" stroke="var(--accent)" stroke-width="1.8"/>
+            <line x1="60" y1="180" x2="200" y2="180" class="ln"/>
+            <line x1="60" y1="280" x2="200" y2="280" class="ln"/>
+            <text class="small" x="214" y="136">3F</text>
+            <text class="small acc" x="214" y="236">2F</text>
+            <text class="small" x="214" y="336">1F</text>
+            <text class="small" x="130" y="64" text-anchor="middle">三层</text>
+
+            <g class="ln fill">
+              <rect x="320" y="140" width="92" height="120"/>
+              <rect x="412" y="140" width="92" height="120"/>
+              <rect x="504" y="140" width="92" height="120"/>
+              <rect x="596" y="140" width="92" height="120"/>
+              <rect x="688" y="140" width="92" height="120"/>
+              <rect x="320" y="260" width="460" height="50"/>
+            </g>
+
+            <text class="room" x="366" y="200" text-anchor="middle">205</text>
+            <text class="small" x="366" y="228" text-anchor="middle">葛白</text>
+            <text class="room" x="458" y="200" text-anchor="middle">204</text>
+            <text class="small" x="458" y="228" text-anchor="middle">朝比奈</text>
+            <text class="room" x="550" y="200" text-anchor="middle">203</text>
+            <text class="room" x="642" y="200" text-anchor="middle">202</text>
+            <text class="room" x="734" y="200" text-anchor="middle">201</text>
+
+            <text class="small" x="336" y="292">走廊</text>
+
+            <line x1="780" y1="285" x2="812" y2="285" stroke="var(--accent)" stroke-width="1.4"/>
+            <path d="M822,285 l-12,-5 l0,10 Z" fill="var(--accent)"/>
+            <text class="small acc" x="830" y="290">大厅</text>
+
+            <text class="small" x="550" y="344" text-anchor="middle">201–205 一字排开 · 205 在最里</text>
+            <text class="small" x="130" y="404" text-anchor="middle">1F / 3F 尚未写到</text>
+          </svg>
+        </div>
+        <figcaption>
+          <span><b>图三</b> 　西楼 · 三层，二楼 201–205</span>
+          <span>葛白 205 · 朝比奈 204</span>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ============ 物证 ============ -->
+  <section id="proof" class="sec wrap">
+    <div class="sec__head">
+      <h2>钥匙 · 瓶</h2>
+      <span>西楼钥匙 / 东楼钥匙 / 塑料瓶</span>
+    </div>
+
+    <div class="grid4">
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 400 300" role="img" aria-label="西楼钥匙">
+            <rect x="30" y="110" width="66" height="66" rx="8" class="ln fill"/>
+            <circle cx="63" cy="143" r="15" class="soft"/>
+            <text class="small" x="63" y="148" text-anchor="middle">205</text>
+            <rect x="96" y="132" width="194" height="22" class="ln fill"/>
+            <path class="ln fill" d="M248,154 H290 V196 H280 V180 H268 V196 H258 V176 H248 Z"/>
+            <line x1="30" y1="250" x2="290" y2="250" class="ln"/>
+            <line x1="30" y1="244" x2="30" y2="256" class="ln"/>
+            <line x1="290" y1="244" x2="290" y2="256" class="ln"/>
+            <text class="small" x="160" y="272" text-anchor="middle">10 cm</text>
+          </svg>
+        </div>
+        <div class="cap"><b>西楼钥匙</b><span>约 10 cm · 银色 · 纵长</span></div>
+      </figure>
+
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 400 300" role="img" aria-label="东楼钥匙">
+            <rect x="146" y="122" width="44" height="44" rx="6" class="ln fill"/>
+            <circle cx="168" cy="144" r="10" class="soft"/>
+            <rect x="190" y="136" width="92" height="16" class="ln fill"/>
+            <path class="ln fill" d="M268,152 H288 V180 H280 V168 H272 V180 H264 V166 H268 Z"/>
+            <line x1="146" y1="250" x2="276" y2="250" class="ln"/>
+            <line x1="146" y1="244" x2="146" y2="256" class="ln"/>
+            <line x1="276" y1="244" x2="276" y2="256" class="ln"/>
+            <text class="small" x="211" y="272" text-anchor="middle">5 cm</text>
+          </svg>
+        </div>
+        <div class="cap"><b>东楼钥匙</b><span>约 5 cm · 比西楼小很多</span></div>
+      </figure>
+
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 400 300" role="img" aria-label="塑料瓶">
+            <circle cx="200" cy="77" r="9" class="ln"/>
+            <rect x="150" y="86" width="100" height="30" rx="4" class="ln fill"/>
+            <g class="soft">
+              <line x1="162" y1="86" x2="162" y2="116"/>
+              <line x1="180" y1="86" x2="180" y2="116"/>
+              <line x1="200" y1="86" x2="200" y2="116"/>
+              <line x1="220" y1="86" x2="220" y2="116"/>
+              <line x1="238" y1="86" x2="238" y2="116"/>
+            </g>
+            <rect x="156" y="116" width="88" height="150" rx="10" class="ln fill"/>
+            <text class="small" x="200" y="200" text-anchor="middle">塑料瓶</text>
+          </svg>
+        </div>
+        <div class="cap"><b>瓶</b><span>胶卷盒大小 · 金属盖可拧开</span></div>
+      </figure>
+
+      <figure>
+        <div class="sheet">
+          <svg viewBox="0 0 400 300" role="img" aria-label="瓶中的东楼钥匙">
+            <circle cx="200" cy="77" r="9" class="ln"/>
+            <rect x="150" y="86" width="100" height="30" rx="4" class="ln"/>
+            <rect x="156" y="116" width="88" height="150" rx="10" class="ln"/>
+            <g transform="rotate(-32 200 196)">
+              <rect x="150" y="186" width="22" height="22" rx="4" class="ln"/>
+              <circle cx="161" cy="197" r="4.5" class="soft"/>
+              <rect x="172" y="192" width="58" height="10" class="ln"/>
+              <rect x="218" y="202" width="12" height="16" class="ln"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cap"><b>瓶中的钥匙</b><span>放得进瓶子 · 穿不过窗格</span></div>
+      </figure>
+    </div>
+
+    <p class="scale">吊桥约 50 m · 深谷约 60 m · 白墙约 20 m</p>
+  </section>
+
+  <!-- ============ 记录 ============ -->
+  <section id="rec" class="sec wrap">
+    <div class="sec__head">
+      <h2>记录</h2>
+      <span>NOTES</span>
+    </div>
+
+    <div class="rec-wrap">
+      <dl class="rec">
+        <div><dt>案发地</dt><dd>《雪白馆密室事件》发生在<b>东楼二层</b>——正对我所住的西楼。</dd></div>
+        <div><dt>001 号房</dt><dd>梨梨亚住西楼的<b>偏间 001</b>，不在 201–205 那一排。</dd></div>
+        <div><dt>巴士事故</dt><dd>附近发生重大巴士事故，死者两人：<b>中西千鹤</b>、<b>黑山春树</b>——二人正是今晚预定投宿雪白馆的客人。</dd></div>
+        <div><dt>包馆</dt><dd>一位客人<b>半年前</b>就预约了本周、把全馆房间整包一星期——有人提前半年计划了这一切。</dd></div>
+        <div><dt>断桥</dt><dd>第一天夜里有人把<b>吊桥烧了</b>，退路断绝。</dd></div>
+        <div><dt>名表</dt><dd>石川医生与社长都嗜表，一只<b>几百万</b>；医生何来这份财力，令人生疑。</dd></div>
+        <div><dt>神崎的房间</dt><dd>东楼 <b>三楼</b>。</dd></div>
+        <div><dt>神崎之死</dt><dd>死亡时间<b>凌晨 2–4 点</b>；身上有<b>死后的伤口</b>，故排除自杀。尸体边有一张<b>红桃 A</b>。牌背是手绘水彩——<b>兔子与狐狸在喝茶</b>，像高级绘叶书，右下角还有作者签名，绝非印刷。</dd></div>
+        <div><dt>现场经过</dt><dd>门是<b>葛白与探冈</b>装设的，灯是<b>女仆</b>开的，最先走进隔壁房间的是<b>葛白</b>。</dd></div>
+        <div><dt>模仿</dt><dd>神崎的死状，与那位作家写下的故事<b>一模一样</b>。</dd></div>
+        <div><dt>暴风雪山庄</dt><dd>神崎死后，馆与外界的联系断绝——暴风雪山庄成立。</dd></div>
+        <div><dt>第二天</dt><dd>社长仍要<b>穿过森林</b>离馆，此后失踪。</dd></div>
+        <div><dt>第三天</dt><dd><b>05:00</b> 葛白醒；大厅里梨梨亚、真似井、夜月已在，四人玩大富翁；女仆送饮料；餐厅<b>23:00–08:00 禁止进入</b>；开饭时穿过约二十米走廊进食堂。</dd></div>
+        <div><dt>诗叶井之死</dt><dd>食堂沙发前，尸旁一张<b>红桃 10</b>。前胸被刺五处；凶器「哈尔伯特」是舞台仿制品，只有矛头是真刃，柄上蓝布被水打湿。死亡推定 <b>6–7 点</b>。</dd></div>
+        <div><dt>西楼的门</dt><dd>每扇约<b>十公斤</b>，整栋楼的门形制相同。</dd></div>
+        <div><dt>开门方向</dt><dd>西楼的门<b>朝内开</b>。</dd></div>
+        <div><dt>门缝 · 西楼</dt><dd>西楼的门<b>没有门缝</b>，贴地无缝。</dd></div>
+        <div><dt>门缝 · 东楼</dt><dd>有门缝的只有东楼的<b>二楼与三楼</b>；一楼没有——一楼地板没铺地毯。</dd></div>
+        <div><dt>地毯</dt><dd>东楼走廊毛长约 <b>7 cm</b>，房间里的毛长相差约 1 cm；三楼推测相同。</dd></div>
+        <div><dt>西楼钥匙</dt><dd>约 <b>10 cm</b>，银色、纵长；把手刻着房号；前端形状复杂，无法复制；西楼无备用钥匙。</dd></div>
+        <div><dt>东楼钥匙</dt><dd>约 <b>5 cm</b>，比西楼的小很多。</dd></div>
+        <div><dt>万能钥匙</dt><dd>只有西楼有，<b>东楼没有</b>。</dd></div>
+        <div><dt>瓶与钥匙</dt><dd>塑料瓶如胶卷盒大小，金属盖像果酱瓶可拧开（案发时拧得很紧）；盖顶有小「o」形突起，可穿绳。钥匙放得进瓶里，但<b>穿不过窗上的方格</b>——每格都比钥匙小。</dd></div>
+        <div><dt>罐头房</dt><dd>西楼北侧凸出的小间，与走廊相连；也有人住（待读到）。</dd></div>
+        <div><dt>房号</dt><dd>二楼 201–205 一字排开：<b>朝比奈 204</b>、<b>葛白 205</b>，205 在最里。</dd></div>
+        <div><dt>布局</dt><dd>中央大厅一层；西、东、北三面各接一栋，各有门与走廊相连，三栋之间互不相通。</dd></div>
+        <div><dt>出口</dt><dd>无后门，窗全封死；到院子只能走中央玄关，走廊不露天。</dd></div>
+      </dl>
+
+      <aside id="tips" class="rail">
+        <p class="rail__title">小知识 · TIPS</p>
+
+        <div class="tip">
+          <span class="tag">TIP 01</span>
+          <h4>「晓之塔」</h4>
+          <p>神崎神父那身雪白的司祭服，是<b>天主教司祭的样式</b>，左胸的十字架上钉着的不是基督，而是一具<b>无肉的骸骨</b>——那是教团的标志。</p>
+          <p>他们崇拜的<b>不是尸体，而是杀人现场</b>；用现场拍下的照片代替神灵。教义：现场充满被害者的负能量，信徒祈祷将其净化、逆转为正能量，从而获得幸福。其中<b>密室杀人现场是最高峰</b>——因为现场封闭，封闭的怨念被净化时，得到的幸福感更大；这条教义正是以三年前那起密室事件为契机加上的。</p>
+          <p>历史相当久远：据说 <b>17 世纪诞生于法国</b>，全球近<b>十万</b>信徒；战后不久传入日本，直到三年前日本第一起密室杀人后才急速扩张，借“密室潮”不断坐大。</p>
+          <p>另一方面流言不断——有人说，为了增加可供崇拜的密室现场，<em>信徒会自己动手杀人</em>。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 02</span>
+          <h4>UMA 是什么</h4>
+          <p><b>Unidentified Mysterious Animal</b>，“未确认动物”，日语「未確認生物」。是 1970 年代日本怪奇出版物流行的<b>和制英语</b>；英语圈更常说 <em>cryptid</em>，学问叫 <em>cryptozoology</em>。</p>
+          <p>代表：尼斯湖水怪、大脚怪、雪人、槌蛇、天竿鱼、刚果 Mokele-mbembe、河童。共同点是<b>有目击、有照片、有传说，却没有实体与可重复验证的证据</b>。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 03</span>
+          <h4>雪人 Yeti</h4>
+          <p>喜马拉雅山区的传说：全身长毛、直立行走、2 米级的类人巨兽。日语译作「<b>雪男</b>」。夜月口中要找的“雪人”就是它。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 04</span>
+          <h4>「埼玉雪人」为何像球队</h4>
+          <p>原文「埼玉雪人？」——听着像 J 联赛队名。J 联赛命名公式是<b>地名 ＋ 英文 / 外来语爱称</b>（多为复数或抽象名词），所以 <b>Saitama Snowmen</b> 完全套得进去；而埼玉本就是浦和红钻的主场。</p>
+          <table>
+            <tr><td>浦和红钻 Red Diamonds</td><td>红宝石</td></tr>
+            <tr><td>横滨水手 F. Marinos</td><td>水手</td></tr>
+            <tr><td>清水心跳 S-Pulse</td><td>脉搏</td></tr>
+            <tr><td>名古屋鲸八 Grampus</td><td>虎鲸</td></tr>
+            <tr><td>大阪钢巴 Gamba</td><td>加油</td></tr>
+            <tr><td>广岛三箭 Sanfrecce</td><td>三箭</td></tr>
+          </table>
+          <p>J 联赛 1993 年 5 月 15 日开幕，创始仅 10 队（original 10）；现分 J1／J2／J3，强制“地域密着”，队名必须挂地名。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 05</span>
+          <h4>天竿鱼 スカイフィッシュ</h4>
+          <p>英文 <b>Flying Rods / Rods</b>，中译“天竿鱼”“飞棍”。形象是<b>一根细长棒状、两侧带波纹“翅”</b>的东西，以极高速度划过天空，据说时速 200–280 公里。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 06</span>
+          <h4>灵异杂志《MU》</h4>
+          <p>1979 年 10 月创刊，最初由<b>学习研究社（学研）</b>发行，现由 ワン・パブリッシング 出版，是日本最长寿的神秘学月刊；2022 年 7 月号已到<b>创刊 500 号</b>。</p>
+          <p>宣传语「世界の謎と不思議に挑戦する」，主编三上丈晴自称「<b>日本一怪しい雑誌</b>」。刊名取自传说中沉没于太平洋的<b>姆大陆（Mu）</b>。内容横跨 UFO、UMA、超能力、古代文明、灵异地点；忠实读者被称「<b>ムー民</b>」——夜月“从有记忆起就在买”，正是把她钉成怪人的一笔。</p>
+        </div>
+
+        <div class="tip">
+          <span class="tag">TIP 07</span>
+          <h4>战前英国西装</h4>
+          <p>探冈那身“战前的英国西装”，指 <b>1920s–1930s 三件套</b>：上衣 ＋ 同料马甲 ＋ <b>高腰裤</b>（腰线在肚脐以上，背带吊着），裤腿宽、裤脚翻边。</p>
+          <p>面料厚重羊毛——<b>粗花呢（Harris Tweed 最典型）</b>、法兰绒、精纺；纹样是人字纹、千鸟格、大格纹；剪裁宽驳领、软肩、收腰、衣长偏短。配件：领带或领巾、双袖口衬衫、<b>怀表＋表链</b>、口袋巾、fedora／homburg、布洛克鞋、发蜡背头。</p>
+          <p>战后 1941 年英国实行衣物配给（<b>CC41 utility</b>），为省布料改成单排两粒扣、窄驳领、去掉马甲、裤脚不翻边——现代西装的雏形。所以“战前西装”＝用料讲究、剪裁繁复、自带旧时代体面感：<b>一穿上去就说明“这人不属于现在”</b>。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- ============ 第一个密室 ============ -->
+  <section id="trick" class="sec wrap">
+    <div class="sec__head">
+      <h2>第一个密室</h2>
+      <span>九个提示 · 一根橡皮绳</span>
+    </div>
+
+    <p class="lede">蜜村只说了一句：“这个密室我已经解开了。”<b>提示一共有九个</b>——九个零件，一个都不多余。东楼二楼那扇门是<b>朝内开</b>的，所以凶手要的从来不是“怎么出去”，而是“<em>让大家把门撞开</em>”。</p>
+
+    <ul class="hints">
+      <li><span class="n">1</span><div><h4>录下惨叫声的录音笔</h4><p>为了让尸体被发现，犯人才准备了它。惨叫一响，众人必然赶来、必然破门——<b>破门本身就是诡计的第一步</b>。</p></div></li>
+      <li><span class="n">2</span><div><h4>嵌着格子的窗户</h4><p>人无法进出，要进房间只能打破门。窗格只用来<b>挂绳</b>，出口被彻底堵死，密室才成立。</p></div></li>
+      <li><span class="n">3</span><div><h4>瓶盖上的「O」型突起</h4><p>橡皮绳的着力点。绳从小瓶上方的 O 型突起穿过，瓶子才被系在绳圈的一端上，跟着绳走。</p></div></li>
+      <li><span class="n">4</span><div><h4>刺向尸体的小刀</h4><p>断绳器。三十厘米的大菜刀插在尸体胸口、刃朝房门；瓶盖上的绳圈撞上去的一瞬被切断，<b>绳与瓶分离</b>。</p></div></li>
+      <li><span class="n">5</span><div><h4>比瓶子还窄的门下缝隙</h4><p>不是让瓶子穿过去，而是让瓶子<b>卡住</b>。卡在合页相反的一侧，绳再拉也拉不回房间。</p></div></li>
+      <li><span class="n">6</span><div><h4>走廊里长七厘米的地毯</h4><p>藏瓶。手一摸，瓶子就埋进长毛里；不蹲下去用手摸，谁也发现不了门下还卡着一个瓶子。</p></div></li>
+      <li><span class="n">7</span><div><h4>没开灯的黑暗房间</h4><p>争取那不到一秒的盲区。撞门的两人后背挡住走廊视线，从亮处进暗处眼睛也来不及适应。</p></div></li>
+      <li><span class="n">8</span><div><h4>房间里长度差一厘米的长毛地毯</h4><p>消音。瓶子滑过地板、轻撞墙的声音全被毛吸掉；窗帘离地恰好一厘米，<b>扫不到绳圈</b>。</p></div></li>
+      <li><span class="n">9</span><div><h4>塑料瓶子</h4><p>撞墙也绝不会碎。换成玻璃瓶，房里就会留下碎片，诡计当场穿帮。</p></div></li>
+    </ul>
+
+    <p class="lede" style="margin-top:clamp(24px,3.4vh,34px)">蜜村用一根约三米的橡胶绳（几根粗五厘米的橡皮筋剪断再接起来）把九个提示串成了一条线。步骤如下，玩具熊扮尸体。</p>
+
+    <ol class="steps">
+      <li>橡皮绳从<b>瓶盖 O 型突起</b>穿过，走到格子窗边跪下。</li>
+      <li>绳的前端穿出离地板最近的格子（A），在窗外绕一下、由旁边的格子（B）拉回房间——绳与窗格围成一个圆。</li>
+      <li>绳的两端都系在一根细长重物上，于是成了一个巨大的橡胶绳圈。</li>
+      <li>重物垂到窗外。房间在二楼，重物不着地，就吊在窗外。</li>
+      <li>把穿着绳的瓶子推到<b>离窗最远的墙角</b>。绳圈一头是瓶，一头是窗外的重物。</li>
+      <li>绳圈里套着窗格的竖框：往窗户反方向拉，一头挂在窗格上，一头被拉走——绳就绷在窗与瓶之间。</li>
+      <li>拉上遮光窗帘。帘与地板间那一厘米的空隙，正好让绳通过而不被扫动。</li>
+      <li>把菜刀插进尸体胸口，刃朝房门。门、尸体、格子窗排成一条直线；绷直的两根平行绳像套圈一样把刀刃围在中间。</li>
+      <li>拉着绳往门口走，绳从门下缝隙拖到走廊；<b>关上门、锁上</b>，钥匙放进瓶子，盖子拧紧。</li>
+      <li>瓶子塞不进缝——就让它<b>卡在门下</b>（合页对侧），松手也回不去。</li>
+      <li>抚摸七厘米的毯毛，把瓶子埋进去。准备完成：房里绷着一根绳，走廊门下埋着一个瓶。</li>
+      <li>听见录音、众人<b>撞门</b>的一刻——门内开，门外瓶子失去支撑，绷紧的绳瞬间加速，瓶子贴地滑过、在中间那扇开着的门框上划出折线，飞进邻室。</li>
+      <li>瓶盖上的绳圈撞上刀刃，被三十厘米的菜刀切断，从 O 型突起滑脱。</li>
+      <li>断了的橡皮绳被窗外重物拽着，穿过地毯与窗帘之间那一厘米，消失在窗外。<b>房里只剩一个装着钥匙的瓶子</b>。</li>
+    </ol>
+
+    <div class="qna">
+      <p><span class="who2">探冈</span>“瓶子不到一秒钟就飞进隔壁，我们中间总有人会看见吧？”</p>
+      <p><span class="who2">蜜村</span>“所以才有 <i>7</i>。”房间没开灯、窗帘遮光，一片漆黑；撞门的葛白与探冈后背就是挡板。<i>8</i> 的长毛地毯吞掉滑动的声音，破门的巨响又把细微声响抹平；<i>9</i> 的塑料瓶撞到哪里都不会碎。三样凑齐，不到一秒的飞行就等同于没发生。</p>
+      <p>“这就是神崎被杀和<b>十年前「雪白馆密室事件」</b>的真相。”——此处原文说“十年前”，但后文回忆明确两次写作<b>三年前</b>，应是笔误或译文出入。</p>
+    </div>
+  </section>
+
+  <!-- ============ 第二起 · 食堂 ============ -->
+  <section id="room2" class="sec wrap">
+    <div class="sec__head">
+      <h2>第二起 · 食堂</h2>
+      <span>广义密室 · 监视密室</span>
+    </div>
+
+    <p class="lede">第二天，社长仍然要走——穿过森林离馆，此后失踪。第三天清晨<b>五点</b>，葛白醒了，去大厅，看见梨梨亚和她的经纪人真似井——还有夜月。三个人都在，才叫人吃惊。</p>
+
+    <ol class="steps">
+      <li><b>第二天</b>　社长执意穿过森林离馆，随后失踪。</li>
+      <li><b>第三天 05:00</b>　葛白醒，去大厅：梨梨亚、真似井、夜月已在座。</li>
+      <li>闲聊里冒出一句：真似井先生以前<b>是占卜师</b>。</li>
+      <li>四个人玩起<b>大富翁</b>。女仆来送饮料，芬里尔问“还没开饭吗”。</li>
+      <li>餐厅规矩：<b>晚上十一点到早上八点之间禁止进入</b>。</li>
+      <li>蜜村也加入牌局。</li>
+      <li>开饭。穿过一条约<b>二十米</b>的短走廊，尽头一扇门，推开——食堂。</li>
+      <li>诗叶井倒在沙发前，脚边一张<b>红桃 10</b>。</li>
+    </ol>
+
+    <ul class="facts">
+      <li>
+        <h4>位置 · 南墙</h4>
+        <p>尸体在食堂<b>南侧墙壁</b>附近（出入口那一侧），沙发上的身体正对着<b>东侧</b>的出入口。尸体右侧墙角放着餐柜，<b>两米外</b>的柜面上也有喷溅的血。</p>
+      </li>
+      <li>
+        <h4>伤 · 五处</h4>
+        <p>上衣前胸被鲜血染红，被尖锐刃物<b>连刺五下</b>；死因就是刺死。</p>
+      </li>
+      <li>
+        <h4>凶器 · 哈尔伯特</h4>
+        <p>长柄斧「哈尔伯特」（Halberd），丢在诗叶井所坐沙发之前，<b>柄朝着墙壁</b>。极轻，是<b>舞台用的仿制品</b>——只有矛头是真刃。</p>
+      </li>
+      <li>
+        <h4>蓝布 · 湿的</h4>
+        <p>柄上有一块<b>手巾大小的蓝色装饰布</b>。葛白摸了一下，布是<b>被水打湿</b>的；蜜村也确认过。</p>
+      </li>
+      <li>
+        <h4>房间 · 无路</h4>
+        <p>这栋馆本身没有后门，窗全是嵌死的。餐厅背面整面是窗，<b>无法开关</b>；西南角也有窗，但<b>焊死</b>，过不了人。</p>
+      </li>
+      <li>
+        <h4>时间 · 6–7 点</h4>
+        <p>死亡推定时间距发现约两小时——即<b>今天六点到七点之间</b>。芬里尔与石川的判断一致。</p>
+      </li>
+    </ul>
+
+    <p class="lede" style="margin-top:clamp(24px,3.4vh,34px)">于是问题变成：餐厅里没有路可进，可所有人又都在门口——它算哪一种密室？</p>
+
+    <ul class="facts">
+      <li>
+        <h4>完全密室</h4>
+        <p>室内发生命案，<b>门窗全部上锁</b>。判定关键：锁与门闩有没有机关、钥匙有没有做过手脚。典型：内栓门、唯一钥匙在死者口袋里。</p>
+      </li>
+      <li>
+        <h4>不完全密室</h4>
+        <p>门窗处于“<b>相当于上锁</b>”的状态。关键不是“锁着”，而是“<b>进不去</b>”。典型：门内堆家具、高层却开着窗、窗太小。</p>
+      </li>
+      <li>
+        <h4>广义密室</h4>
+        <p>两者都不是，只是<b>物理上不可通行的通路</b>。典型：雪地无足迹、<b>监视密室</b>、孤岛、电梯。</p>
+      </li>
+    </ul>
+
+    <div class="qna">
+      <p><span class="who2">判定</span>食堂的门没有锁、窗也不能开，人进不去——这是<b>监视密室</b>，归入<b>广义密室</b>。</p>
+      <p><span class="who2">芬里尔</span>把出现过的人一个个数过去：只有<b>探冈</b>没露面。所以她断定：凶手是探冈。</p>
+    </div>
+  </section>
+
+  <!-- ============ 蜜村的过去 ============ -->
+  <section id="past" class="sec wrap">
+    <div class="sec__head">
+      <h2>蜜村的过去</h2>
+      <span>三年前 · 日本第一起密室杀人</span>
+    </div>
+
+    <p class="lede">三年前的冬天，东京都内一栋称得上“馆”的西洋宅邸里，一个男人被杀；读初二、<b>十四岁</b>的女儿被带走。证据看起来不缺——可最后她<b>无罪</b>。理由只有一个：<em>现场是密室</em>。</p>
+
+    <p class="lede">她叫蜜村漆璃，就是我的中学同学。那时我还在读初二，正为“日本第一起密室杀人”兴奋，想着第二天去学校找她聊；第二天走进教室，听见的却是<b>同班同学作为嫌疑犯被捕</b>的消息。</p>
+
+    <p class="lede">家事：父母离婚，蜜村跟母亲生活、连姓都改了；妹妹跟父亲住在那里。案发<b>两周前</b>，妹妹从家里二楼摔下身亡。周刊说那不是事故，是父亲动的手，蜜村是为妹妹复仇——警方从未公布，多半被当成编的。</p>
+
+    <ul class="facts">
+      <li>
+        <h4>指甲 · 胃里</h4>
+        <p>父亲胃里发现<b>他自己的指甲</b>，指甲上检出蜜村的皮肤与血迹。她手背确实有被抓过的痕迹。<b>警方</b>的解释：他咬断指甲吞下去，是为了不让女儿抹掉证据。<b>她</b>的说法：父亲本来就有咬指甲吞下去的癖好。主张被一笑置之，辩方也没在庭上拿出来。</p>
+      </li>
+      <li>
+        <h4>门 · 没有缝</h4>
+        <p>出入唯一的房门<b>没有任何缝隙</b>，别说钥匙，<b>连线都穿不过去</b>。</p>
+      </li>
+      <li>
+        <h4>窗 · 嵌死</h4>
+        <p>窗户是嵌死的，不可能出入。</p>
+      </li>
+      <li>
+        <h4>钥匙 · 在室内</h4>
+        <p>唯一的一把，在尸体旁办公桌的抽屉里；<b>抽屉上着锁</b>，桌子的钥匙在尸体口袋里。无备用钥匙、无万能钥匙。</p>
+      </li>
+      <li>
+        <h4>钥匙圈 · 可换、不可伪造</h4>
+        <p>号码印在<b>钥匙圈</b>上，钥匙本身没有号——换个圈就能冒充。但管家与仆人当场验过：这把确实能锁那扇门。<b>不是伪造，也无法替换</b>。</p>
+      </li>
+      <li>
+        <h4>十米墙 · 五个佣人全不在</h4>
+        <p>宅里住着管家、女仆等<b>五名佣人</b>，死亡时间里恰好全部外出。门口有摄像头，第三人要进出只能<b>翻十米高的墙</b>。</p>
+      </li>
+      <li>
+        <h4>两年空白 · 巧合论</h4>
+        <p>父母离婚后两年，她一次也没来过。偏偏那天来访、偏偏和父亲扭打被指甲抓伤、偏偏同一天还有人翻十米墙杀人——<b>太巧了</b>；这种说法若成立，大半刑案都无法证实。</p>
+      </li>
+      <li>
+        <h4>判决 · 无罪</h4>
+        <p>家庭裁判所认定她有刑事责任能力，按成人审理。检方与辩方围绕密室攻防，<b>检方始终没解开密室</b>。一审无罪，二审、三审维持原判。</p>
+      </li>
+    </ul>
+
+    <div class="qna">
+      <p><span class="who2">蜜村</span>承认冲突、承认手背的伤，<b>唯独否认杀人</b>——“我走之后，又有人来杀了他。”直到最后她也没有认罪。</p>
+      <p>所以，她到底是不是凶手、如果是又为了什么，叙述者也不知道。唯一确定的是：<b>那个密室，她现在解得开</b>——就像东楼二楼这一间。</p>
+    </div>
+  </section>
+
+  <!-- ============ 牌 · 十诫 ============ -->
+  <section id="cards" class="sec wrap">
+    <div class="sec__head">
+      <h2>牌 · 十诫</h2>
+      <span>四张牌对两份十诫 · 一号对一号</span>
+    </div>
+
+    <table class="ltable">
+      <thead>
+        <tr>
+          <th class="card">牌</th>
+          <th>受害人</th>
+          <th>圣经十诫</th>
+          <th>诺克斯 · 推理十诫（1928）</th>
+          <th>事件简略</th>
+          <th>时间 · 地点</th>
+          <th>手法 · 结果</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="has">
+          <td class="card"><span>♥A</span><em>第一诫</em></td>
+          <td class="victim"><b>神崎觉</b><span>31 ·「晓之塔」神父</span></td>
+          <td>一 · 除了我以外，你不可有别的神。</td>
+          <td>罪犯须是开头出现过的人，但不得是读者能追踪其思想的人。</td>
+          <td>密室中身亡，死状与那位作家写的故事<b>一模一样</b>——神父侍奉的正是「杀人现场」。</td>
+          <td>今年冬<br>雪白馆 · 东楼三楼</td>
+          <td>密室杀人 · 尸旁留 ♥A</td>
+        </tr>
+        <tr>
+          <td class="card nil"><span>—</span><em>未出现</em></td>
+          <td class="victim nil">—</td>
+          <td>二 · 不可雕刻偶像，也不可跪拜、侍奉它。</td>
+          <td>不得使用超自然的、或怪异的方法。</td>
+          <td>牌未落下——留给「看似神迹、实为人力」的那一起。</td>
+          <td colspan="2" class="nil">—</td>
+        </tr>
+        <tr>
+          <td class="card nil"><span>—</span><em>未出现</em></td>
+          <td class="victim nil">—</td>
+          <td>三 · 不可妄称耶和华你神的名。</td>
+          <td>秘密的房间或通道，不得超过一个。</td>
+          <td>牌未落下。雪白馆已有一间上锁的房、一具尸体——第二条通道还没被找出来。</td>
+          <td colspan="2" class="nil">—</td>
+        </tr>
+        <tr class="has">
+          <td class="card"><span>♥4</span><em>第四诫</em></td>
+          <td class="victim"><b>黑心企业经营者</b><span>开公司的男性</span></td>
+          <td>四 · 当记念安息日，守为圣日。</td>
+          <td>不得使用尚未发现的毒药，也不得用需冗长科学解释的装置。</td>
+          <td>让员工劳碌至死的老板，死在「安息」这一诫上。</td>
+          <td>五年前 11/12<br>东京都内 · 公寓</td>
+          <td>毒杀 · 胃中检出类似松茸的新型毒菇 · 未破</td>
+        </tr>
+        <tr class="has">
+          <td class="card"><span>♥5</span><em>第五诫</em></td>
+          <td class="victim"><b>中国籍大学研究员</b><span>30 多岁</span></td>
+          <td>五 · 当孝敬父母。</td>
+          <td>不准有中国人出现在故事里（1928 年的排华偏见，见下方备注）。</td>
+          <td>看不起学历不高的父亲，十余年未回国——双条同中。</td>
+          <td>五年前 7/6<br>千叶县 · 公寓停车场</td>
+          <td>勒死 · 凶器是包装用塑料绳 · 未破</td>
+        </tr>
+        <tr class="has">
+          <td class="card"><span>♥6</span><em>第六诫</em></td>
+          <td class="victim"><b>著名刑警</b><span>辞职后独居</span></td>
+          <td>六 · 不可杀人。</td>
+          <td>侦探不得靠偶然事件，也不得靠不负责任的直觉破案。</td>
+          <td>靠「偶然」抓获犯人而引以为傲，又因漫不经心的驾驶夺人性命——各中一半。</td>
+          <td>五年前 4/21<br>神奈川县 · 一条小巷</td>
+          <td>被人打死 · 未破</td>
+        </tr>
+        <tr>
+          <td class="card nil"><span>—</span><em>未出现</em></td>
+          <td class="victim nil">—</td>
+          <td>七 · 不可奸淫。</td>
+          <td>侦探本人不得是罪犯。</td>
+          <td>书里已经有人犯了前半条——探冈正与有夫之妇外遇，只是还没轮到他领牌。</td>
+          <td colspan="2" class="nil">—</td>
+        </tr>
+        <tr>
+          <td class="card nil"><span>—</span><em>未出现</em></td>
+          <td class="victim nil">—</td>
+          <td>八 · 不可偷盗。</td>
+          <td>侦探不得根据未向读者提示过的线索破案。</td>
+          <td>这一条是作者与读者的契约：线索两方同时看见。牌还没落下，契约暂时完好。</td>
+          <td colspan="2" class="nil">—</td>
+        </tr>
+        <tr>
+          <td class="card nil"><span>—</span><em>未出现</em></td>
+          <td class="victim nil">—</td>
+          <td>九 · 不可作假见证陷害人。</td>
+          <td>华生须把心里所想的全告诉读者，智力只略低于读者。</td>
+          <td>牌未落下——但神崎那具照着小说摆出来的尸体，本身就是一份伪造的证词。</td>
+          <td colspan="2" class="nil">—</td>
+        </tr>
+        <tr class="has">
+          <td class="card"><span>♥10</span><em>第十诫</em></td>
+          <td class="victim"><b>诗叶井玲子</b><span>29 · 雪白馆负责人</span></td>
+          <td>十 · 不可贪恋人的房屋、妻子、仆婢、牛驴，并他一切所有的。</td>
+          <td>双胞胎或长相极相似的人，除事先充分铺垫外不得出现。</td>
+          <td>馆的经营者死在食堂，胸前五处刺伤。她有个双胞胎妹妹在山梨务农——这条牌几乎是明着指向她们。</td>
+          <td>第三天 6–7 点<br>雪白馆 · 食堂</td>
+          <td>刺死（五处）· 凶器为舞台用仿制哈尔伯特 · 广义密室</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="cardnote">已落下的牌是 <b>♥A → ♥6 → ♥5 → ♥4 → ♥10</b>；<b>2、3 与 7、8、9 还空着</b>。三起旧案全未破，死者也都算不上好人——像是有人替天行道，又在现场留下一张牌作记号。</p>
+
+    <p class="cardnote">诺克斯第五条写于 1928 年，是当时欧美通俗小说「异国反派」套路的产物，带着明显的种族偏见。诺克斯自己的解释是：翻一本不知名的小说，看到「秦陆那狭长的眯缝眼」，就赶紧把书放回去——那故事一定很烂。书中偏让一位中国籍研究员成为 ♥5 的死者，正是把这条旧戒律摆到台面上。</p>
+
+    <div class="lawsum">
+      <p><b>一、牌上的数字，是诫条的编号。</b>不按花色大小排，而是倒着走：♥A → ♥6 → ♥5 → ♥4。A 当 1 用，正好接上第一诫；6、5、4 各自落回同名的那一诫。</p>
+      <p><b>二、每个死者，都犯了那条诫的「世俗版」。</b>神父另有其神，刑警杀了人，研究员不孝，老板让人劳碌至死，死者胃里还留着没见过的毒菇。圣经的条文管人，诺克斯的条文管书——凶手把两套戒律叠在一起：一边定死者的罪，一边定杀人的手法。</p>
+      <p><b>三、缺的两张，正好是本格的两根柱子。</b>♥2 对「不得用超自然」，♥3 对「密室不得多于一个」。这两条是密室推理最不能破的底线，牌却偏偏还没落下——像是说，最要紧的两诫还没开始执行。</p>
+      <p><b>四、全是红桃。</b>红心。是「心」的审判，还是「爱」的记号，现在还看不出来。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>密室黄金时代の杀人事件 · 第一章 密室时代</span>
+  <span>人物 · 简图 · 物证 · 记录 · 密室① · 食堂② · 过去 · 牌与十诫 · TIPS</span>
+</footer>
+
+</body>
+</html>
