@@ -151,6 +151,26 @@
   .lawsum p:last-child{margin-bottom:0}
   .lawsum b{color:var(--ink)}
 
+  /* ---------- CASE INDEX ---------- */
+  .cases{list-style:none;margin-top:clamp(22px,3.6vh,32px);border-top:1px solid var(--ink)}
+  .case{display:grid;grid-template-columns:96px minmax(0,1fr);gap:clamp(14px,2.4vw,32px);padding:clamp(20px,2.8vw,30px) 0;border-bottom:1px solid var(--line)}
+  .case__no{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1;color:var(--accent);letter-spacing:.02em}
+  .case__no em{display:block;margin-top:9px;font-style:normal;font-family:var(--sans);font-size:9.5px;letter-spacing:.24em;color:#b0aaa2}
+  .case__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 14px}
+  .case__head h3{font-family:var(--serif);font-size:clamp(17px,1.9vw,21px);letter-spacing:.05em;font-weight:700}
+  .case__head .tag2{font-size:10px;letter-spacing:.18em;color:var(--accent);border:1px solid rgba(143,26,43,.3);border-radius:999px;padding:3px 9px}
+  .case__meta{margin-top:8px;font-size:11.5px;letter-spacing:.12em;color:#9a958d}
+  .case__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:15px}
+  .case__cols h4{font-size:10px;letter-spacing:.24em;color:var(--accent);font-weight:500}
+  .case__cols p{margin-top:6px;font-family:var(--serif);font-size:13px;line-height:1.85;color:#464b53}
+  .case__cols b{color:var(--ink)}
+  .case.final{background:linear-gradient(90deg,rgba(143,26,43,.055),rgba(143,26,43,0) 72%)}
+  .case.final .case__no{color:var(--ink)}
+  @media(max-width:760px){
+    .case{grid-template-columns:58px minmax(0,1fr)}
+    .case__cols{grid-template-columns:1fr}
+  }
+
   /* ---------- TRICK ---------- */
   .lede{margin-top:clamp(16px,2.4vh,24px);max-width:76ch;font-family:var(--serif);font-size:14px;line-height:1.95;color:#464b53}
   .lede + .lede{margin-top:10px}
@@ -228,6 +248,7 @@
 <nav class="toc">
   <div class="toc__in">
     <a href="#cast">人物</a>
+    <a href="#cases">五间密室</a>
     <a href="#map">简图</a>
     <a href="#proof">物证</a>
     <a href="#rec">记录</a>
@@ -414,6 +435,100 @@
         <div class="freq"><span class="bar"><span style="width:20%"></span></span><em>死者</em></div>
       </li>
     </ul>
+  </section>
+
+  <!-- ============ 案件总览 · 按密室 ============ -->
+  <section id="cases" class="sec wrap">
+    <div class="sec__head">
+      <h2>五间密室</h2>
+      <span>1 → 2 → 3 → 4 → 5 · 最终密室</span>
+    </div>
+
+    <p class="lede">换个角度重排一遍：不按章节，<b>按密室本身</b>。雪白馆里一共五起密室杀人（第六名死者信川死在密道里，不算密室），结尾还留着一间三年前的“最终密室”。五间里有四间是蜜村先解开的，第五间才轮到葛白。</p>
+
+    <ol class="cases">
+
+      <li class="case">
+        <div class="case__no">01<em>完全密室</em></div>
+        <div>
+          <div class="case__head"><h3>神崎觉 · 门朝内开的那一间</h3><span class="tag2">♥A</span></div>
+          <p class="case__meta">31 ·「晓之塔」神父 ｜ 今年冬 ｜ 雪白馆 · 东楼二层</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>门从里面锁着、钥匙在房内、窗子嵌着格子，<b>门下的缝比瓶子还窄</b>。九个“多余的东西”摆了一屋子：录音笔、格子窗、O 型瓶盖、菜刀、地毯、没开的灯、塑料瓶。</p></div>
+            <div><h4>诡计</h4><p>一根约三米的橡皮绳穿过瓶盖、绕窗格、吊在窗外；<b>凶手要的不是“怎么出去”，而是“让你们把门撞开”</b>。门一撞，绷紧的绳把装钥匙的瓶子贴着地毯拖过走廊、飞进邻室；绳被尸体胸口的菜刀切断，再被窗外重物拽走。</p></div>
+            <div><h4>破解</h4><p><b>蜜村</b>给出九个提示，一根绳全串起来，用玩具熊当尸体复演。</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="case">
+        <div class="case__no">02<em>广义密室</em></div>
+        <div>
+          <div class="case__head"><h3>诗叶井玲子 · 守在门口的食堂</h3><span class="tag2">♥10</span></div>
+          <p class="case__meta">29 · 雪白馆负责人 ｜ 第三天 6–7 点 ｜ 食堂</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>窗全嵌死、西南角焊死，没有后门；门本身没锁，可<b>整段时间都有人守在门外打牌</b>——人进不去，所以是监视密室，归广义密室。胸前五处刺伤，凶器是舞台用的哈尔伯特，柄上蓝布<b>是湿的</b>；食堂闷热，空调设定却正常。</p></div>
+            <div><h4>诡计</h4><p><b>餐柜就是杀人装置</b>：哈尔伯特柄端插进柜底、刀尖对着沙发，犯人在窗外按遥控器（红外穿窗），柜子滑进一米、刀刺入、再退回，来回五下。刀用含水布＋液氮冻在柜上，冰化就落地；空调调高，两小时内化干净——湿布与闷热全是冰的尾巴。</p></div>
+            <div><h4>破解</h4><p><b>蜜村</b>读出餐柜、遥控器与闷热三件事，锁定“最后离开食堂的人”＝<b>梨梨亚</b>（密室操纵师）。</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="case">
+        <div class="case__no">03<em>完全密室</em></div>
+        <div>
+          <div class="case__head"><h3>探冈英二 · 没有人开枪的枪杀</h3><span class="tag2">♥7</span></div>
+          <p class="case__meta">25 · 密室侦探 ｜ 凌晨 2–3 点 ｜ 东楼一层（原音响室）</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>门从里锁、窗嵌死、唯一钥匙在<b>电视底座</b>上、门下连缝都没有；房间隔音，连枪声都听不见。尸体离墙 <b>15 cm</b>，弹头嵌在对面墙。钥匙在房里、门锁着——<b>谁也不可能开枪</b>。</p></div>
+            <div><h4>诡计</h4><p><b>子弹爆炸</b>：白磷火种＋湿脱脂棉＋干燥剂封进小袋，塞进<b>竖在床下</b>的子弹。半夜炸响，弹头穿进熟睡的探冈——看上去像有人躲在床下开枪。门是他<b>自己</b>反锁的（前一夜就潜进去设好了装置，法务省第 5 种）。</p></div>
+            <div><h4>破解</h4><p><b>蜜村</b>凭三个提示：脚离墙 15 cm、弹头在对面墙、床下带线的纽扣。</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="case">
+        <div class="case__no">04<em>双重密室</em></div>
+        <div>
+          <div class="case__head"><h3>真似井敏郎 · 骨牌围成的方阵</h3><span class="tag2">♥2</span></div>
+          <p class="case__meta">28 · 梨梨亚的经纪人 ｜ 前一晚 3–4 点 ｜ 东楼一层</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>骨牌围成边长约两米的方阵（缺近门一边），再从缺口中央伸出一条两米的“把手”直抵<b>内开门</b>——推门骨牌全倒＝不完全密室；门又上了锁、钥匙在房内、东楼无万能钥匙＝完全密室。一扇门两种堵法。这间地板<b>没上蜡、摸着发软</b>。</p></div>
+            <div><h4>诡计</h4><p>两块板是<b>冰</b>：推门板被带出去、骨牌倒；门一关板推回、骨牌立起；冰化掉，地上什么都不剩（地板的水痕就是这么来的）。锁舌<b>中间被切断</b>，只转 20° 就缩回，用冰卡住；冰化，弹簧把钥匙转回、锁舌弹出、断口粘合——<b>门自动上锁</b>。冰来自网上买的液氮，就装在那只三升白壶里。</p></div>
+            <div><h4>破解</h4><p><b>蜜村</b>用熊玩偶复盘冰板、再拆开断锁舌，称这一起只算“准完全密室”。</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="case">
+        <div class="case__no">05<em>超完全密室</em></div>
+        <div>
+          <div class="case__head"><h3>社晴树 · 瓶里的万能钥匙</h3><span class="tag2">♥9</span></div>
+          <p class="case__meta">45 · 贸易公司社长 ｜ 深夜两点 ｜ 西楼三层图书室</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>图书室是三层唯一一间，<b>没有专属钥匙</b>，只能用万能钥匙。可万能钥匙拧死在房内一只 <b>20 cm 的果酱瓶</b>里，锁孔又套着<b>扭蛋盖</b>、用透明胶贴牢，门下无缝、室内无死角。胸口多处刺伤，<b>大半是死后补的</b>——人是在别处被杀、再搬进来。</p></div>
+            <div><h4>诡计</h4><p><b>门被换了</b>：西楼房门同一型号，空心木门一扇约 <b>10 kg</b>，拆下合页整扇对换；从外面锁上的，是<b>犯人自己房间的钥匙</b>。深夜再造一次换回去，胶痕就回到了犯人自己门上。选图书室，只因它没有专属钥匙，换了门也不会露出破绽。</p></div>
+            <div><h4>破解</h4><p><b>葛白</b>靠两只<b>盖反的果酱瓶</b>想到“瓶盖可以对调，门当然也可以”，当场复演换门；再由蜜村指认犯人＝<b>芬里尔</b>。</p></div>
+          </div>
+        </div>
+      </li>
+
+      <li class="case final">
+        <div class="case__no">最终<em>完美密室</em></div>
+        <div>
+          <div class="case__head"><h3>三年前 · 蜜村漆璃的那一间</h3><span class="tag2">日本第一起密室杀人 · 无罪</span></div>
+          <p class="case__meta">三年前 · 十二月 ｜ 初二女生涉杀父 ｜ 一审无罪、二二审维持</p>
+          <div class="case__cols">
+            <div><h4>现场</h4><p>房门<b>没有门缝</b>，窗子嵌死；唯一一把钥匙在尸体旁书桌的<b>抽屉</b>里，抽屉又用另一把钥匙锁着，那把钥匙在<b>死者口袋</b>。钥匙圈可以换、钥匙本身没有编号——可管家当场验过，这把确实锁得上那扇门。</p></div>
+            <div><h4>破解</h4><p><b>葛白</b>钻的是前提的空子：“犯罪现场没有备用钥匙”只管现场，<b>现场之外的其他房间是有备用钥匙的</b>。于是换成<b>「隔壁房间 A」</b>的门、用 A 的钥匙上锁，事后把两把钥匙的<b>钥匙圈</b>一换，房里那把看上去就成了现场钥匙。</p></div>
+            <div><h4>但</h4><p>前提是那座馆里真有一间<b>「隔壁房间 A」</b>：同型号的门、且有备用钥匙。葛白翻遍手边的书，一处也没写。有，密室解散；没有，世上就多了一个<b>谁也不知道的密室诡计</b>——而她只回了一句“<b>你犯了一个很大的错误</b>”。</p></div>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+
+    <p class="cardnote">另有一名不算密室的死者：<b>信川</b>（30 ·「晓之塔」成员）死在食堂餐柜后的<b>隐藏房间</b>里，约四个月前被杀、已木乃伊化，裤袋留 <b>♥3</b>。五间密室之外，他是第六个死者，也是这栋馆里第二个“藏起来的人”。</p>
   </section>
 
   <!-- ============ 简图 ============ -->
@@ -1689,7 +1804,7 @@
 
 <footer class="wrap">
   <span>密室黄金时代の杀人事件 · 第一 – 尾声</span>
-  <span>人物 · 简图 · 物证 · 记录 · 密室① · 食堂② · 探冈③ · 真似井④ · 冰解 · 完全⑤ · 崩坏⑥ · 免罪符 · 尾声 · 黄金时代 · 过去 · 牌与十诫 · TIPS</span>
+  <span>人物 · 五间密室 · 简图 · 物证 · 记录 · 密室① · 食堂② · 探冈③ · 真似井④ · 冰解 · 完全⑤ · 崩坏⑥ · 免罪符 · 尾声 · 黄金时代 · 过去 · 牌与十诫 · TIPS</span>
 </footer>
 
 </body>
