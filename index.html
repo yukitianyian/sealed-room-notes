@@ -88,6 +88,12 @@
   .lead{stroke:rgba(21,23,27,.45);stroke-width:1;fill:none;stroke-dasharray:3 4}
   .scale{margin:16px 0 0;font-size:12px;letter-spacing:.24em;color:var(--ink-soft)}
 
+  .shot{background:var(--paper-2);border:1px solid var(--line);padding:clamp(8px,1vw,16px)}
+  .shot img{display:block;width:100%;height:auto}
+  .fig{margin-top:clamp(20px,3vh,28px);max-width:680px}
+  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(20px,3vh,28px);align-items:start}
+  @media(max-width:720px){.duo{grid-template-columns:1fr}}
+
   .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(18px,3vh,26px)}
   .grid4 .cap{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:11px;letter-spacing:.16em;color:var(--ink-soft)}
   .grid4 .cap b{font-weight:500;color:var(--ink)}
@@ -396,6 +402,12 @@
     </div>
 
     <div class="plates">
+
+      <!-- 图零 · 原书示意图 -->
+      <figure>
+        <div class="shot"><img src="插图/01_雪白馆示意图.png" alt="原书插图：雪白馆示意图"></div>
+        <figcaption><b>原书插图 · 雪白馆示意</b><span>中央楼居中 · 食堂楼在北 · 西楼带偏间</span></figcaption>
+      </figure>
 
       <!-- 图一 · 侧视 -->
       <figure>
@@ -760,6 +772,17 @@
 
     <p class="lede">蜜村只说了一句：“这个密室我已经解开了。”<b>提示一共有九个</b>——九个零件，一个都不多余。东楼二楼那扇门是<b>朝内开</b>的，所以凶手要的从来不是“怎么出去”，而是“<em>让大家把门撞开</em>”。</p>
 
+    <div class="duo">
+      <figure>
+        <div class="shot"><img src="插图/02_雪白馆密室事件现场.png" alt="原书插图：第一起密室事件的现场"></div>
+        <figcaption><b>原书插图 · 案的现场</b><span>主室 / 邻室 · 格子窗</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="插图/03_第1个密室的诡计.png" alt="原书插图：第一个密室的诡计"></div>
+        <figcaption><b>原书插图 · 绳路全图</b><span>伸长的橡皮圈 · 瓶里的钥匙 · 窗外重物</span></figcaption>
+      </figure>
+    </div>
+
     <ul class="hints">
       <li><span class="n">1</span><div><h4>录下惨叫声的录音笔</h4><p>为了让尸体被发现，犯人才准备了它。惨叫一响，众人必然赶来、必然破门——<b>破门本身就是诡计的第一步</b>。</p></div></li>
       <li><span class="n">2</span><div><h4>嵌着格子的窗户</h4><p>人无法进出，要进房间只能打破门。窗格只用来<b>挂绳</b>，出口被彻底堵死，密室才成立。</p></div></li>
@@ -845,6 +868,11 @@
       </li>
     </ul>
 
+    <figure class="fig">
+      <div class="shot"><img src="插图/04_食堂杀人现场.png" alt="原书插图：食堂杀人现场"></div>
+      <figcaption><b>原书插图 · 食堂现场</b><span>沙发上的尸体 · 左侧窗 · 南下中央楼</span></figcaption>
+    </figure>
+
     <p class="lede" style="margin-top:clamp(24px,3.4vh,34px)">于是问题变成：餐厅里没有路可进，可所有人又都在门口——它算哪一种密室？</p>
 
     <ul class="facts">
@@ -888,6 +916,11 @@
       <li><b>完全密室</b>　门从里锁、窗嵌死、唯一钥匙在房内、门下无缝。这间原是本馆主人雪城白夜的<b>音响室</b>，隔音极好——开枪外面也听不见，靠枪声定时刻也行不通。芬里尔：“强度<b>比第一起更强</b>。”</li>
       <li><b>2–3 点</b>　验尸：死于<b>凌晨两点到三点</b>。而诗叶井死在六点到七点 → <b>探冈不可能杀她</b> → 食堂的广义密室<b>复活</b>。</li>
     </ol>
+
+    <figure class="fig">
+      <div class="shot"><img src="插图/05_子弹密室现场.png" alt="原书插图：子弹密室现场"></div>
+      <figcaption><b>原书插图 · 子弹密室</b><span>墙边的尸体 · 常夜灯 · 对面墙的弹痕</span></figcaption>
+    </figure>
 
     <p class="lede" style="margin-top:clamp(24px,3.4vh,34px)">夜里葛白回到探冈房间量现场：白线人形双脚对着墙，离墙<b>十五厘米</b>；常明灯就在那面墙上；弹头嵌在<b>对面墙</b>里。蜜村被他一激，接下了这个密室——“提示有三个。”</p>
 
